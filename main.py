@@ -90,4 +90,6 @@ def debug_path(request: Request):
 
 if __name__ == "__main__":
     import uvicorn
+import utils.transport
+import utils.session
     uvicorn.run("main:app", host=settings.HOST, port=settings.PORT, reload=settings.is_dev)
