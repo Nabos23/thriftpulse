@@ -1,95 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Complete Your Order - Thrifteddripss</title>
+  <title>Delivery &amp; Order Form — Thrifteddripss</title>
   <meta name="description" content="Send your delivery details and shoe photo to confirm your Thrifteddripss order.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
-      --ground: #e6e5df;
-      --panel: #f1f0ea;
-      --field: #ffffff;
-      --ink: #121212;
-      --ink-soft: #3f3f3b;
-      --accent: #0d5c3b;
-      --accent-ink: #ffffff;
-      --error: #b3261e;
-      --pad: clamp(16px, 4vw, 32px);
+      --bg-deep: #070b18;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(129, 140, 248, 0.45);
+      --input-bg: rgba(10, 16, 32, 0.82);
+      --input-border: rgba(148, 163, 184, 0.22);
+      --primary: #6366f1;
+      --primary-bright: #818cf8;
+      --purple: #a855f7;
+      --cyan: #22d3ee;
+      --pink: #ec4899;
+      --success: #10b981;
+      --amber: #f59e0b;
+      --error: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    html { background: var(--ground); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: 'Archivo', system-ui, sans-serif;
-      font-size: 17px;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
       line-height: 1.5;
-      color: var(--ink);
-      background: var(--ground);
-      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 28px 16px 64px;
     }
 
-    .page {
-      display: grid;
-      grid-template-columns: 1fr;
-      min-height: 100vh;
+    /* Ambient Neon Mesh & Floating Orbs */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
 
-    /* Intro column */
-    .intro {
-      padding: var(--pad);
-      padding-top: calc(var(--pad) * 1.5);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 32px;
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.42;
+      animation: floatOrb 14s ease-in-out infinite alternate;
     }
 
-    .wordmark {
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.02em;
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, #6366f1, #a855f7);
+      top: -120px;
+      left: -100px;
     }
 
-    .intro h1 {
-      font-weight: 800;
-      font-stretch: 85%;
-      font-size: clamp(56px, 15vw, 132px);
-      line-height: 0.88;
-      letter-spacing: -0.045em;
-      margin-top: 8px;
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #06b6d4, #3b82f6);
+      bottom: -100px;
+      right: -100px;
+      animation-delay: -5s;
     }
 
-    .intro p {
-      max-width: 34ch;
-      font-size: 19px;
-      color: var(--ink);
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, #ec4899, #8b5cf6);
+      top: 42%;
+      right: 10%;
+      opacity: 0.25;
+      animation-delay: -9s;
     }
 
-    /* Form column */
-    .sheet {
-      background: var(--panel);
-      padding: var(--pad);
-      padding-bottom: calc(var(--pad) * 2);
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(28px, 36px) scale(1.08);
+      }
     }
 
-    .section { margin-bottom: 56px; }
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+      margin: 0 auto;
+    }
 
-    .section h2 {
-      font-weight: 800;
-      font-stretch: 90%;
-      font-size: 34px;
-      line-height: 1;
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 26px;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      box-shadow: 0 0 24px rgba(99, 102, 241, 0.35);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e0e7ff;
+      margin-bottom: 14px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.35);
+        opacity: 0.65;
+      }
+    }
+
+    .title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 45%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
     }
 
-    .form-group { margin-bottom: 18px; }
+    .subtitle {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 42ch;
+      margin: 0 auto;
+    }
+
+    /* Glassmorphic Card */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 24px;
+      border: 1px solid var(--border-glass);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(129, 140, 248, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: clamp(20px, 4.5vw, 32px);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.65s ease both;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--purple), var(--cyan), var(--pink));
+    }
+
+    /* Section Titles */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin: 26px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .section-title:first-child {
+      margin-top: 2px;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.28));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 16px;
+    }
 
     .form-row {
       display: grid;
@@ -97,380 +251,1060 @@
       gap: 0 14px;
     }
 
+    @media (min-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     label {
       display: block;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 600;
+      color: #cbd5e1;
       margin-bottom: 7px;
+      letter-spacing: 0.01em;
     }
 
-    .opt { font-weight: 400; color: var(--ink-soft); }
+    .req {
+      color: #f472b6;
+      font-weight: 700;
+    }
 
-    input, select, textarea {
+    .opt {
+      color: #64748b;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    input,
+    select,
+    textarea {
       width: 100%;
-      font: inherit;
-      font-size: 17px;
-      color: var(--ink);
-      background: var(--field);
-      border: 2px solid transparent;
-      border-radius: 0;
-      padding: 14px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #ffffff;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 13px;
+      padding: 13px 15px;
       outline: none;
-      appearance: none;
-      -webkit-appearance: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
-    select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23121212' stroke-width='2'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 16px center;
-      padding-right: 44px;
+    textarea {
+      resize: vertical;
+      min-height: 82px;
     }
 
-    textarea { resize: vertical; min-height: 96px; }
+    input::placeholder,
+    textarea::placeholder {
+      color: #64748b;
+    }
 
-    input::placeholder, textarea::placeholder { color: #85847d; }
+    input:hover,
+    textarea:hover {
+      border-color: rgba(129, 140, 248, 0.45);
+    }
 
-    input:hover, select:hover, textarea:hover { border-color: #c9c8c0; }
-    input:focus, select:focus, textarea:focus { border-color: var(--ink); }
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary-bright);
+      background: rgba(15, 23, 42, 0.96);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.22), 0 0 18px rgba(99, 102, 241, 0.18);
+    }
 
-    input:user-invalid, textarea:user-invalid { border-color: var(--error); }
+    input:user-invalid,
+    textarea:user-invalid {
+      border-color: var(--error);
+    }
 
-    /* Photo */
-    #shoe_photo_input { display: none; }
+    /* Photo Upload Zone */
+    #shoe_photo_input {
+      display: none;
+    }
 
     .upload-zone {
       width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      min-height: 220px;
-      padding: 22px;
-      background: var(--ink);
-      color: #fff;
-      border: 0;
+      padding: 26px 18px;
+      border-radius: 16px;
+      border: 2px dashed rgba(129, 140, 248, 0.5);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.09), rgba(168, 85, 247, 0.06));
+      color: var(--text-main);
       cursor: pointer;
-      text-align: left;
-      font: inherit;
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.25s ease;
     }
-    .upload-zone:hover { background: #2a2a28; }
-    .upload-zone:active { transform: scale(0.99); }
-    .upload-zone:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .upload-zone:hover {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.1));
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .upload-zone:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .upload-icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 4px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+    }
 
     .upload-text {
-      font-weight: 800;
-      font-stretch: 90%;
-      font-size: 30px;
-      line-height: 1;
-      letter-spacing: -0.03em;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
     }
-    .upload-hint { font-size: 15px; color: #d6d5cf; }
 
-    .photos-gallery-container { display: none; }
+    .upload-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .photos-gallery-container {
+      display: none;
+      margin-top: 6px;
+    }
 
     .photos-gallery-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
       margin-bottom: 10px;
+      font-size: 13px;
       font-weight: 600;
-      font-size: 15px;
+      color: #cbd5e1;
     }
 
     .link-btn {
-      font: inherit;
-      font-size: 15px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--ink);
-      background: none;
-      border: 0;
-      text-decoration: underline;
-      text-underline-offset: 3px;
       cursor: pointer;
-      padding: 6px 0;
+      transition: all 0.2s ease;
     }
-    .link-btn:hover { color: var(--accent); }
 
-    .photos-grid { display: block; }
+    .link-btn:hover {
+      background: rgba(99, 102, 241, 0.35);
+      color: #ffffff;
+    }
 
-    .photo-card { position: relative; background: var(--field); }
-    .photo-card img { display: block; width: 100%; max-height: 360px; object-fit: cover; }
+    .photos-grid {
+      display: block;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(129, 140, 248, 0.35);
+      background: #0b1120;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+    }
 
     .photo-card .delete-btn {
       position: absolute;
       top: 10px;
       right: 10px;
-      font: inherit;
-      font-size: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 700;
-      background: var(--ink);
-      color: #fff;
-      border: 0;
-      padding: 8px 14px;
       cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
     }
-    .photo-card .delete-btn:hover { background: var(--error); }
 
-    /* Errors */
+    .photo-card .delete-btn:hover {
+      background: var(--error);
+      color: #ffffff;
+    }
+
+    /* Inline Error */
     .form-error {
       display: none;
-      background: var(--error);
-      color: #fff;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1.5px solid rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+      border-radius: 13px;
+      padding: 12px 15px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .form-error.show { display: block; }
 
-    /* Buttons */
+    .form-error.show {
+      display: block;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      75% {
+        transform: translateX(5px);
+      }
+    }
+
+    /* Submit CTA Button */
     .submit-btn {
       width: 100%;
-      font: inherit;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--accent-ink);
-      background: var(--accent);
-      border: 0;
-      border-radius: 0;
-      padding: 22px 20px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+      background-size: 200% 200%;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       cursor: pointer;
+      margin-top: 8px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px -6px rgba(99, 102, 241, 0.55), 0 0 20px rgba(34, 211, 238, 0.2);
+      transition: all 0.25s ease;
     }
-    .submit-btn:hover { background: #09472e; }
-    .submit-btn:active { transform: scale(0.99); }
-    .submit-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    .submit-btn.quiet { background: var(--ink); }
-    .submit-btn.quiet:hover { background: #2a2a28; }
+
+    .submit-btn:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -6px rgba(99, 102, 241, 0.65), 0 0 28px rgba(34, 211, 238, 0.32);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .submit-btn.quiet {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: none;
+    }
+
+    .submit-btn.quiet:hover {
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: none;
+    }
 
     .spinner {
-      width: 20px;
-      height: 20px;
-      border: 3px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #fff;
+      width: 19px;
+      height: 19px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       display: none;
     }
 
-    /* Success */
-    .success-card { display: none; }
+    /* ============================================================
+       STORE POLICIES MODAL (Mandatory Per-Item Checkbox Gate)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(3, 7, 18, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
 
-    .success-card h2 {
-      font-weight: 800;
-      font-stretch: 85%;
-      font-size: clamp(44px, 9vw, 72px);
-      line-height: 0.92;
-      letter-spacing: -0.04em;
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.22s ease both;
+    }
+
+    .policy-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      border: 1.5px solid rgba(129, 140, 248, 0.5);
+      border-radius: 24px;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.8),
+        0 0 50px rgba(99, 102, 241, 0.28);
+      padding: clamp(20px, 4vw, 28px);
+      position: relative;
+      animation: modalPop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .policy-modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #22d3ee);
+      border-radius: 24px 24px 0 0;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .policy-modal-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .policy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .policy-modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(21px, 4.5vw, 26px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .policy-modal-sub {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    /* Progress Bar */
+    .policy-progress-wrap {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 10px 14px;
       margin-bottom: 16px;
     }
 
+    .policy-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: #cbd5e1;
+    }
+
+    .policy-progress-count {
+      color: #fbbf24;
+    }
+
+    .policy-progress-count.complete {
+      color: #34d399;
+    }
+
+    .policy-progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .policy-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #a855f7, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    /* Individual Policy Cards */
+    .policy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .policy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 15px;
+      border-radius: 15px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .policy-item:hover {
+      border-color: rgba(129, 140, 248, 0.6);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .policy-item.checked {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+    }
+
+    .policy-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 7px;
+      border: 2px solid #818cf8;
+      background: rgba(15, 23, 42, 0.9);
+      margin-top: 2px;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .policy-checkbox:checked {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    }
+
+    .policy-checkbox:checked::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .policy-content {
+      flex: 1;
+    }
+
+    .policy-item-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .policy-item.checked .policy-item-title {
+      color: #6ee7b7;
+    }
+
+    .policy-item-desc {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .policy-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .policy-confirm-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.5);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: all 0.22s ease;
+    }
+
+    .policy-confirm-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -6px rgba(16, 185, 129, 0.65);
+    }
+
+    .policy-confirm-btn:disabled {
+      background: rgba(51, 65, 85, 0.7);
+      color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .policy-cancel-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: transparent;
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .policy-cancel-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       SUCCESS SCREEN
+       ============================================================ */
+    .success-card {
+      display: none;
+      text-align: center;
+      animation: zoomIn 0.45s ease both;
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.18));
+      border: 2px solid var(--success);
+      color: #34d399;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0 auto 14px;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
+    }
+
+    .success-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .success-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
     .success-code {
-      font-weight: 800;
-      font-size: 28px;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      background: var(--field);
-      padding: 16px 18px;
-      margin: 20px 0;
+      display: inline-block;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1.5px dashed rgba(56, 189, 248, 0.45);
+      padding: 9px 20px;
+      border-radius: 12px;
+      margin: 14px 0 18px;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
     }
 
+    /* Unique High-Visibility Delivery Notice Banner */
     .delivery-notice-banner {
-      background: var(--accent);
-      color: #fff;
-      padding: 22px;
-      margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.16) 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin: 0 0 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: deliveryPulse 2.4s ease-in-out infinite alternate;
     }
+
+    @keyframes deliveryPulse {
+      0% {
+        box-shadow: 0 0 16px rgba(245, 158, 11, 0.26);
+        border-color: #f59e0b;
+      }
+
+      100% {
+        box-shadow: 0 0 34px rgba(245, 158, 11, 0.58);
+        border-color: #fbbf24;
+      }
+    }
+
+    .delivery-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.45);
+    }
+
+    .delivery-text-wrap {
+      flex: 1;
+    }
+
     .delivery-heading {
-      font-weight: 800;
-      font-stretch: 90%;
-      font-size: 30px;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-    .delivery-subheading { font-size: 17px; }
-
-    .summary { background: var(--field); padding: 6px 18px; margin-bottom: 20px; }
-    .summary div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; }
-    .summary div + div { background: none; }
-    .summary dt { font-weight: 600; }
-    .summary dd { text-align: right; }
-
-    .success-note { margin-bottom: 20px; }
-
-    /* Motion */
-    .rise { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
-    .rise.d1 { animation-delay: 0.08s; }
-    .rise.d2 { animation-delay: 0.16s; }
-    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .rise { animation: none; }
-      * { transition: none !important; }
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 0.01em;
     }
 
-    @media (min-width: 560px) {
-      .form-row { grid-template-columns: 1fr 1fr; }
+    .delivery-subheading {
+      font-size: 13px;
+      color: #fef3c7;
+      margin-top: 3px;
+      line-height: 1.45;
     }
 
-    @media (min-width: 960px) {
-      .page { grid-template-columns: minmax(0, 1fr) minmax(520px, 640px); }
-      .intro { position: sticky; top: 0; height: 100vh; padding-right: 48px; }
-      .sheet { padding: 56px 48px 96px; }
+    .summary {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .summary div:last-child {
+      border-bottom: none;
+    }
+
+    .summary dt {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .summary dd {
+      text-align: right;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .success-note {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <div class="page">
-    <header class="intro">
-      <div class="wordmark">Thrifteddripss</div>
-      <div>
-        <h1 class="rise">Your order, your door.</h1>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        Thrifteddripss
       </div>
-      <p class="rise d1">Add the shoe photo and your delivery address. We pack it and send it by courier.</p>
+      <h1 class="title">Delivery &amp; Order Form</h1>
+      <p class="subtitle">Upload your shoe photo &amp; delivery details below to confirm your order in seconds.</p>
     </header>
 
-    <main class="sheet">
+    <main class="card">
       <form id="orderForm" novalidate>
 
-        <section class="section rise d1">
-          <h2>The shoes</h2>
+        <!-- SECTION 1: Shoe Details -->
+        <div class="section-title">
+          <span class="section-pill">1</span>
+          Shoe Details
+        </div>
 
+        <div class="form-group">
+          <label for="uploadZone">Photo of the shoes <span class="req">* (Max 1 photo)</span></label>
+          <button type="button" class="upload-zone" id="uploadZone"
+            onclick="document.getElementById('shoe_photo_input').click()">
+            <div class="upload-icon-circle">📸</div>
+            <span class="upload-text">Tap to Upload Shoe Photo</span>
+            <span class="upload-hint">1 clear photo or screenshot of the pair you chose</span>
+          </button>
+          <input type="file" id="shoe_photo_input" accept="image/*">
+
+          <div class="photos-gallery-container" id="photosGalleryContainer">
+            <div class="photos-gallery-header">
+              <span id="photosCountText">1 photo attached (Max 1)</span>
+              <button type="button" class="link-btn"
+                onclick="document.getElementById('shoe_photo_input').click()">Change Photo</button>
+            </div>
+            <div class="photos-grid" id="photosGrid"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
           <div class="form-group">
-            <label for="uploadZone">Photo of the shoes <span class="req">*</span></label>
-            <button type="button" class="upload-zone" id="uploadZone" onclick="document.getElementById('shoe_photo_input').click()">
-              <span class="upload-text">Add a photo</span>
-              <span class="upload-hint">One clear photo or screenshot of the pair you chose.</span>
-            </button>
-            <input type="file" id="shoe_photo_input" accept="image/*">
-
-            <div class="photos-gallery-container" id="photosGalleryContainer">
-              <div class="photos-gallery-header">
-                <span id="photosCountText">Photo attached</span>
-                <button type="button" class="link-btn" onclick="document.getElementById('shoe_photo_input').click()">Change photo</button>
-              </div>
-              <div class="photos-grid" id="photosGrid"></div>
-            </div>
+            <label for="shoe_brand_model">Shoe Name / Article <span class="req">*</span></label>
+            <input type="text" id="shoe_brand_model" placeholder="e.g. Nike Dunk Low" required>
           </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="shoe_brand_model">Shoe name</label>
-              <input type="text" id="shoe_brand_model" placeholder="Nike Dunk Low" required>
-            </div>
-            <div class="form-group">
-              <label for="shoe_size">Size</label>
-              <input type="text" id="shoe_size" placeholder="42 EU / 8.5 US" required>
-            </div>
-          </div>
-
           <div class="form-group">
-            <label for="price">Agreed price (PKR)</label>
-            <input type="number" id="price" placeholder="4500" required min="100" inputmode="numeric">
+            <label for="shoe_size">Shoe Size <span class="req">*</span></label>
+            <input type="text" id="shoe_size" placeholder="e.g. 42 EU / 8.5 US" required>
           </div>
-          <input type="hidden" id="payment_method" value="Advance Bank Transfer">
+        </div>
 
-        </section>
+        <div class="form-group">
+          <label for="price">Agreed Price (PKR) <span class="req">*</span></label>
+          <input type="number" id="price" placeholder="e.g. 8000" required min="0" inputmode="numeric">
+        </div>
+        <input type="hidden" id="payment_method" value="Advance Bank Transfer">
 
-        <section class="section rise d2">
-          <h2>About you</h2>
+        <!-- SECTION 2: Customer Information -->
+        <div class="section-title">
+          <span class="section-pill">2</span>
+          Customer Information
+        </div>
 
+        <div class="form-group">
+          <label for="customer_name">Your Full Name <span class="req">*</span></label>
+          <input type="text" id="customer_name" placeholder="Name as on the parcel" autocomplete="name" required>
+        </div>
+
+        <div class="form-row">
           <div class="form-group">
-            <label for="customer_name">Full name</label>
-            <input type="text" id="customer_name" placeholder="Name as on the parcel" autocomplete="name" required>
+            <label for="phone_primary">Primary Phone / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="phone_primary" name="phone_primary" placeholder="03xxxxxxxxx" maxlength="11"
+              pattern="03[0-9]{9}" inputmode="numeric" autocomplete="tel"
+              title="11-digit phone number starting with 03 (e.g. 03xxxxxxxxx)" required>
           </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone_primary">Phone / WhatsApp</label>
-              <input type="tel" id="phone_primary" name="phone_primary" placeholder="03xxxxxxxxx" maxlength="11" pattern="03[0-9]{9}" inputmode="numeric" autocomplete="tel" title="11-digit phone number starting with 03 (e.g. 03xxxxxxxxx)" required>
-            </div>
-            <div class="form-group">
-              <label for="phone_secondary">Alternate phone <span class="opt">optional</span></label>
-              <input type="tel" id="phone_secondary" name="phone_secondary" placeholder="03xxxxxxxxx" maxlength="11" pattern="03[0-9]{9}" inputmode="numeric" autocomplete="tel" title="11-digit phone number starting with 03 (e.g. 03xxxxxxxxx)">
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <h2>Where to deliver</h2>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="city">City</label>
-              <input type="text" id="city" placeholder="Karachi, Lahore, Islamabad" required>
-            </div>
-            <div class="form-group">
-              <label for="area">Area / sector / colony</label>
-              <input type="text" id="area" placeholder="DHA Phase 5, Gulberg" required>
-            </div>
-          </div>
-
           <div class="form-group">
-            <label for="address">House, flat and street</label>
-            <textarea id="address" rows="2" placeholder="House #, street #, apartment name" required></textarea>
+            <label for="phone_secondary">Alternate Phone <span class="opt">(Optional)</span></label>
+            <input type="tel" id="phone_secondary" name="phone_secondary" placeholder="03xxxxxxxxx" maxlength="11"
+              pattern="03[0-9]{9}" inputmode="numeric" autocomplete="tel"
+              title="11-digit phone number starting with 03 (e.g. 03xxxxxxxxx)">
           </div>
+        </div>
 
-          <div class="form-group">
-            <label for="nearest_landmark">Nearest landmark <span class="opt">optional</span></label>
-            <input type="text" id="nearest_landmark" placeholder="Near PSO pump, behind City Hospital">
-          </div>
+        <!-- SECTION 3: Delivery Address -->
+        <div class="section-title">
+          <span class="section-pill">3</span>
+          Delivery Address
+        </div>
 
+        <div class="form-row">
           <div class="form-group">
-            <label for="notes">Notes for the courier <span class="opt">optional</span></label>
-            <input type="text" id="notes" placeholder="Deliver between 2pm and 6pm">
+            <label for="city">City <span class="req">*</span></label>
+            <input type="text" id="city" placeholder="e.g. Karachi, Lahore, Islamabad" required>
           </div>
-        </section>
+          <div class="form-group">
+            <label for="area">Area / Sector / Colony <span class="req">*</span></label>
+            <input type="text" id="area" placeholder="e.g. DHA Phase 5, Gulberg" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Complete House / Flat / Street Address <span class="req">*</span></label>
+          <textarea id="address" rows="2" placeholder="House #, Street #, Apartment name etc." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="nearest_landmark">Nearest Prominent Landmark <span class="opt">(Optional)</span></label>
+          <input type="text" id="nearest_landmark" placeholder="e.g. Near PSO Pump, Behind City Hospital">
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Special Instructions / Notes <span class="opt">(Optional)</span></label>
+          <input type="text" id="notes" placeholder="e.g. Deliver between 2pm - 6pm">
+        </div>
 
         <div class="form-error" id="formError" role="alert"></div>
 
         <button type="submit" class="submit-btn" id="submitBtn">
-          <span id="btnText">Place order</span>
           <span class="spinner" id="btnSpinner"></span>
+          <span id="btnText">Confirm &amp; Place Order</span>
         </button>
       </form>
 
-      <!-- SUCCESS -->
+      <!-- SUCCESS SCREEN -->
       <div class="success-card" id="successCard">
-        <h2>Order confirmed.</h2>
-        <p>Your order has been logged.</p>
+        <div class="success-icon">✓</div>
+        <h2>Order Confirmed!</h2>
+        <p class="success-sub">Your order and shoe photo have been logged successfully.</p>
 
         <div class="success-code">Order #<span id="orderCodeDisplay">TS-1001</span></div>
 
+        <!-- UNIQUE HIGH-VISIBILITY DELIVERY NOTICE -->
         <div class="delivery-notice-banner">
-          <div class="delivery-heading">Delivery within 7 days</div>
-          <div class="delivery-subheading">Your parcel is packed and delivered to your door within <strong>7 working days</strong>.</div>
+          <div class="delivery-icon-wrap"
+            style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 800; color: #0b1120;">7D
+          </div>
+          <div class="delivery-text-wrap">
+            <div class="delivery-heading">Delivery Within 7 Days</div>
+            <div class="delivery-subheading">Your order will be packed and delivered to your doorstep within <strong>7
+                working days</strong>.</div>
+          </div>
         </div>
 
         <dl class="summary" id="summaryBox">
-          <div><dt>Order</dt><dd id="resOrderCode"></dd></div>
-          <div><dt>Receiver</dt><dd id="resName"></dd></div>
-          <div><dt>Phone</dt><dd id="resPhone"></dd></div>
-          <div><dt>City</dt><dd id="resCity"></dd></div>
-          <div><dt>Item</dt><dd id="resItem"></dd></div>
-          <div><dt>Amount</dt><dd>PKR <span id="resPrice"></span></dd></div>
+          <div>
+            <dt>Order Number</dt>
+            <dd id="resOrderCode" style="color: #38bdf8;"></dd>
+          </div>
+          <div>
+            <dt>Receiver</dt>
+            <dd id="resName"></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd id="resPhone"></dd>
+          </div>
+          <div>
+            <dt>City</dt>
+            <dd id="resCity"></dd>
+          </div>
+          <div>
+            <dt>Item</dt>
+            <dd id="resItem"></dd>
+          </div>
+          <div>
+            <dt>Amount</dt>
+            <dd>PKR <span id="resPrice"></span></dd>
+          </div>
         </dl>
 
-        <p class="success-note">Our team will dispatch your parcel by courier shortly. The seller has received your receipt.</p>
+        <p class="success-note">Our team will dispatch your parcel via courier shortly. The seller has received your
+          receipt.</p>
 
         <button type="button" class="submit-btn quiet" onclick="location.reload()">
-          <span>Submit another order</span>
+          Submit Another Order
         </button>
       </div>
     </main>
+  </div>
+
+  <!-- MANDATORY STORE POLICIES POPUP MODAL -->
+  <div class="modal-overlay" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="policy-modal">
+      <div class="policy-modal-header">
+        <div class="policy-badge">Read Before Confirming</div>
+        <h2 class="policy-modal-title" id="policyModalTitle">Store Policies</h2>
+        <p class="policy-modal-sub">Please read and tick <strong>every single policy</strong> below to confirm your
+          order.</p>
+      </div>
+
+      <div class="policy-progress-wrap">
+        <div class="policy-progress-top">
+          <span>Policies Confirmed</span>
+          <span class="policy-progress-count" id="policyProgressCount">0 / 5 ticked</span>
+        </div>
+        <div class="policy-progress-track">
+          <div class="policy-progress-fill" id="policyProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="policy-list" id="policyList">
+        <label class="policy-item" for="pol_no_refunds">
+          <input type="checkbox" class="policy-checkbox" id="pol_no_refunds">
+          <div class="policy-content">
+            <div class="policy-item-title">No Refunds</div>
+            <div class="policy-item-desc">We do not accept refunds under any circumstances (except under our guarantee
+              below).</div>
+          </div>
+        </label>
+
+        <label class="policy-item" for="pol_exchanges">
+          <input type="checkbox" class="policy-checkbox" id="pol_exchanges">
+          <div class="policy-content">
+            <div class="policy-item-title">Exchanges Only</div>
+            <div class="policy-item-desc">Shoe exchanges are possible, with limited replacement options provided by us.
+            </div>
+          </div>
+        </label>
+
+        <label class="policy-item" for="pol_guarantee">
+          <input type="checkbox" class="policy-checkbox" id="pol_guarantee">
+          <div class="policy-content">
+            <div class="policy-item-title">100% Money-Back Guarantee</div>
+            <div class="policy-item-desc">You get a full refund if the shoe turns out to be fake/replica, arrives torn,
+              or tears/breaks upon wearing.</div>
+          </div>
+        </label>
+
+        <label class="policy-item" for="pol_lighting">
+          <input type="checkbox" class="policy-checkbox" id="pol_lighting">
+          <div class="policy-content">
+            <div class="policy-item-title">Slight Variation in Appearance</div>
+            <div class="policy-item-desc">The actual product may slightly vary from photos/videos due to camera and
+              lighting conditions.</div>
+          </div>
+        </label>
+
+        <label class="policy-item" for="pol_acceptance">
+          <input type="checkbox" class="policy-checkbox" id="pol_acceptance">
+          <div class="policy-content">
+            <div class="policy-item-title">Policy Acceptance</div>
+            <div class="policy-item-desc">Yes, I have read and agree to all the terms above. Placing this order confirms
+              my full agreement.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="form-error" id="modalError" role="alert"></div>
+
+      <div class="policy-actions">
+        <button type="button" class="policy-confirm-btn" id="confirmPoliciesBtn" disabled>
+          <span class="spinner" id="modalSpinner"></span>
+          <span id="confirmPoliciesBtnText">Tick All 5 Policies to Confirm Order</span>
+        </button>
+        <button type="button" class="policy-cancel-btn" id="cancelPoliciesBtn">
+          ← Go Back &amp; Edit Order
+        </button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -484,14 +1318,86 @@
     const photosCountText = document.getElementById('photosCountText');
     const formError = document.getElementById('formError');
 
+    const policyModal = document.getElementById('policyModal');
+    const policyCheckboxes = Array.from(document.querySelectorAll('.policy-checkbox'));
+    const policyProgressCount = document.getElementById('policyProgressCount');
+    const policyProgressFill = document.getElementById('policyProgressFill');
+    const confirmPoliciesBtn = document.getElementById('confirmPoliciesBtn');
+    const confirmPoliciesBtnText = document.getElementById('confirmPoliciesBtnText');
+    const cancelPoliciesBtn = document.getElementById('cancelPoliciesBtn');
+    const modalSpinner = document.getElementById('modalSpinner');
+    const modalError = document.getElementById('modalError');
+
     function showError(msg, focusEl) {
       formError.textContent = msg;
       formError.classList.add('show');
       if (focusEl) focusEl.focus();
       else formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    function clearError() { formError.classList.remove('show'); formError.textContent = ''; }
+    function clearError() {
+      formError.classList.remove('show');
+      formError.textContent = '';
+    }
 
+    function showModalError(msg) {
+      modalError.textContent = msg;
+      modalError.classList.add('show');
+    }
+    function clearModalError() {
+      modalError.classList.remove('show');
+      modalError.textContent = '';
+    }
+
+    // Policy Modal State & Progress
+    function updatePolicyProgress() {
+      const total = policyCheckboxes.length;
+      const checkedCount = policyCheckboxes.filter((cb) => cb.checked).length;
+
+      policyCheckboxes.forEach((cb) => {
+        const card = cb.closest('.policy-item');
+        if (card) card.classList.toggle('checked', cb.checked);
+      });
+
+      const pct = Math.round((checkedCount / total) * 100);
+      policyProgressFill.style.width = pct + '%';
+
+      if (checkedCount === total) {
+        policyProgressCount.textContent = `${checkedCount} / ${total} agreed ✓`;
+        policyProgressCount.classList.add('complete');
+        confirmPoliciesBtn.disabled = false;
+        confirmPoliciesBtnText.textContent = 'Yes, I Agree & Confirm Order';
+      } else {
+        policyProgressCount.textContent = `${checkedCount} / ${total} ticked`;
+        policyProgressCount.classList.remove('complete');
+        confirmPoliciesBtn.disabled = true;
+        confirmPoliciesBtnText.textContent = `Tick All ${total} Policies to Confirm (${checkedCount}/${total})`;
+      }
+    }
+
+    policyCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        clearModalError();
+        updatePolicyProgress();
+      });
+    });
+
+    function openPolicyModal() {
+      clearModalError();
+      // Reset checkboxes each time so customer explicitly ticks them
+      policyCheckboxes.forEach((cb) => { cb.checked = false; });
+      updatePolicyProgress();
+      policyModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePolicyModal() {
+      policyModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    cancelPoliciesBtn.addEventListener('click', closePolicyModal);
+
+    // Photo Handling (Required, Max 1 Photo)
     photoInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files);
       if (!files || files.length === 0) return;
@@ -502,7 +1408,6 @@
 
       const file = files[0];
       try {
-        // Compress client side to max 1280px dimension and 0.82 quality
         const compressedBlob = await compressImage(file, 1280, 0.82);
         const previewUrl = URL.createObjectURL(compressedBlob);
         uploadedPhotos.push({
@@ -512,11 +1417,10 @@
         });
         clearError();
       } catch (err) {
-        console.error("Compression failed for file:", file.name, err);
+        console.error('Compression failed for file:', file.name, err);
         showError('That file could not be read as an image. Please choose a different photo.', uploadZone);
       }
 
-      // Reset input value so user can re-select or change photo
       photoInput.value = '';
       renderPhotosGallery();
     });
@@ -531,7 +1435,7 @@
 
       uploadZone.style.display = 'none';
       photosGalleryContainer.style.display = 'block';
-      photosCountText.innerText = 'Photo attached';
+      photosCountText.innerText = '1 photo attached (Max 1)';
 
       uploadedPhotos.forEach((item, index) => {
         const card = document.createElement('div');
@@ -544,13 +1448,12 @@
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'delete-btn';
-        delBtn.textContent = 'Remove';
+        delBtn.textContent = '✕ Remove';
         delBtn.title = 'Remove photo';
         delBtn.onclick = () => removePhoto(index);
 
         card.appendChild(img);
         card.appendChild(delBtn);
-
         photosGrid.appendChild(card);
       });
     }
@@ -619,25 +1522,38 @@
       input.addEventListener('paste', () => setTimeout(sanitizePhone, 0));
     });
 
-    // Form Submission
+    // Allow 0 and positive whole numbers in price (block negative signs / non-digits)
+    const priceInput = document.getElementById('price');
+    if (priceInput) {
+      const sanitizePrice = () => {
+        let cleaned = priceInput.value.replace(/\D/g, '');
+        if (cleaned.length > 1) {
+          cleaned = cleaned.replace(/^0+/, '') || '0';
+        }
+        priceInput.value = cleaned;
+      };
+      priceInput.addEventListener('input', sanitizePrice);
+      priceInput.addEventListener('paste', () => setTimeout(sanitizePrice, 0));
+      priceInput.addEventListener('keydown', (e) => {
+        if (['-', '+', 'e', 'E', '.'].includes(e.key)) {
+          e.preventDefault();
+        }
+      });
+    }
+
+    // Form Validation -> Opens Policy Agreement Modal
     const orderForm = document.getElementById('orderForm');
     const submitBtn = document.getElementById('submitBtn');
     const btnSpinner = document.getElementById('btnSpinner');
     const btnText = document.getElementById('btnText');
     const successCard = document.getElementById('successCard');
 
-    function resetBtn() {
-      submitBtn.disabled = false;
-      btnSpinner.style.display = 'none';
-      btnText.innerText = 'Place order';
-    }
-
-    orderForm.addEventListener('submit', async (e) => {
+    orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
       clearError();
 
       if (uploadedPhotos.length === 0) {
-        showError('Please add a photo of the shoes.', uploadZone);
+        showError('Please add a photo of the shoes before placing your order.', uploadZone);
         return;
       }
 
@@ -646,11 +1562,17 @@
         return;
       }
 
-      // Native required-field check, reported inline
       const firstInvalid = Array.from(orderForm.querySelectorAll('input, select, textarea'))
         .find((el) => el.id !== 'shoe_photo_input' && !el.checkValidity());
-      if (firstInvalid && !['phone_primary', 'phone_secondary'].includes(firstInvalid.id)) {
+      if (firstInvalid && !['phone_primary', 'phone_secondary', 'price'].includes(firstInvalid.id)) {
         showError('Please fill in every required field.', firstInvalid);
+        return;
+      }
+
+      const priceRaw = document.getElementById('price').value.trim();
+      const priceVal = Number(priceRaw);
+      if (priceRaw === '' || !Number.isFinite(priceVal) || priceVal < 0) {
+        showError('Please enter a valid agreed price (0 or higher).', document.getElementById('price'));
         return;
       }
 
@@ -658,18 +1580,37 @@
       const phoneSecondaryVal = document.getElementById('phone_secondary').value.trim();
 
       if (phonePrimaryVal.length !== 11 || !phonePrimaryVal.startsWith('03')) {
-        showError('Phone must be 11 digits starting with 03, like 03xxxxxxxxx.', document.getElementById('phone_primary'));
+        showError('Primary phone number must be 11 digits starting with 03 (e.g. 03xxxxxxxxx).', document.getElementById('phone_primary'));
         return;
       }
 
       if (phoneSecondaryVal && (phoneSecondaryVal.length !== 11 || !phoneSecondaryVal.startsWith('03'))) {
-        showError('Alternate phone must be 11 digits starting with 03, like 03xxxxxxxxx.', document.getElementById('phone_secondary'));
+        showError('Alternate phone number must be 11 digits starting with 03 (e.g. 03xxxxxxxxx).', document.getElementById('phone_secondary'));
         return;
       }
 
-      submitBtn.disabled = true;
-      btnSpinner.style.display = 'inline-block';
-      btnText.innerText = 'Creating order...';
+      // All form fields valid -> show mandatory Store Policies popup
+      openPolicyModal();
+    });
+
+    // Final Order Submission (only after all policies are ticked)
+    let isSubmitting = false;
+
+    confirmPoliciesBtn.addEventListener('click', async () => {
+      if (isSubmitting) return;
+      clearModalError();
+
+      const allChecked = policyCheckboxes.every((cb) => cb.checked);
+      if (!allChecked) {
+        showModalError('Please read and tick all 5 policies before confirming your order.');
+        return;
+      }
+
+      isSubmitting = true;
+      confirmPoliciesBtn.disabled = true;
+      cancelPoliciesBtn.disabled = true;
+      modalSpinner.style.display = 'inline-block';
+      confirmPoliciesBtnText.textContent = 'Confirming Order...';
 
       const formData = new FormData();
       formData.append('customer_name', document.getElementById('customer_name').value.trim());
@@ -685,11 +1626,9 @@
       formData.append('payment_method', document.getElementById('payment_method').value);
       formData.append('notes', document.getElementById('notes').value.trim());
 
-      // Append all photos for multi-file upload
       uploadedPhotos.forEach((p, idx) => {
         formData.append('shoe_photos', p.blob, `shoe_photo_${idx + 1}.jpg`);
       });
-      // Also append first photo as shoe_photo for backwards compatibility
       formData.append('shoe_photo', uploadedPhotos[0].blob, 'shoe_photo_1.jpg');
 
       try {
@@ -701,10 +1640,9 @@
         const data = await response.json();
 
         if (response.ok && data.status === 'ok') {
-          // Show Success Card
+          closePolicyModal();
           orderForm.style.display = 'none';
           successCard.style.display = 'block';
-          successCard.classList.add('rise');
           window.scrollTo({ top: 0, behavior: 'smooth' });
 
           document.getElementById('orderCodeDisplay').innerText = data.order.order_code;
@@ -715,14 +1653,21 @@
           document.getElementById('resItem').innerText = data.order.shoe_brand_model + ' (' + data.order.shoe_size + ')';
           document.getElementById('resPrice').innerText = Number(data.order.price).toLocaleString();
         } else {
-          showError('Could not place the order: ' + (data.detail || data.error || 'Server error'));
-          resetBtn();
+          showModalError('Could not place the order: ' + (data.detail || data.error || 'Server error'));
+          isSubmitting = false;
+          modalSpinner.style.display = 'none';
+          cancelPoliciesBtn.disabled = false;
+          updatePolicyProgress();
         }
       } catch (err) {
-        showError('Network connection error. Please try again.');
-        resetBtn();
+        showModalError('Network connection error. Please try again.');
+        isSubmitting = false;
+        modalSpinner.style.display = 'none';
+        cancelPoliciesBtn.disabled = false;
+        updatePolicyProgress();
       }
     });
   </script>
 </body>
+
 </html>

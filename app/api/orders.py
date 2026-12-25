@@ -191,6 +191,9 @@ async def create_order(
     - Generate printable waybill/invoice
     - Schedule Google Sheets sync + Owner WhatsApp notification
     """
+    if price is None or price < 0:
+        raise HTTPException(status_code=400, detail="Agreed price cannot be negative.")
+
     # Collect all uploaded photos
     incoming_files: list[UploadFile] = []
     if shoe_photos:
